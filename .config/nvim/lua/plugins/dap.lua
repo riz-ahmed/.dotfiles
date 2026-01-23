@@ -10,6 +10,9 @@ return {
         id = "cppdbg",
         type = "executable",
         command = vim.fn.stdpath("data") .. "/mason/bin/OpenDebugAD7", -- Update this path
+        pid = require("dap.utils").pick_process,
+        request = "attach",
+        args = {},
         options = {
           detached = false,
         },
