@@ -1,20 +1,20 @@
 return {
   "nvim-mini/mini.files",
   keys = {
-    {
-      "<leader>e",
-      function()
-        require("mini.files").open(vim.loop.cwd(), true)
-      end,
-      desc = "Open mini.files (cwd)",
-    },
-    {
-      "<leader>E",
-      function()
-        require("mini.files").open(LazyVim.root(), true)
-      end,
-      desc = "Open mini.files (root)",
-    },
+    -- {
+    --   "<leader>e",
+    --   function()
+    --     require("mini.files").open(vim.loop.cwd(), true)
+    --   end,
+    --   desc = "Open mini.files (cwd)",
+    -- },
+    -- {
+    --   "<leader>E",
+    --   function()
+    --     require("mini.files").open(LazyVim.root(), true)
+    --   end,
+    --   desc = "Open mini.files (root)",
+    -- },
   },
   opts = {
     windows = {
