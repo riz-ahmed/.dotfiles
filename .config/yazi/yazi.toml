@@ -21,3 +21,6 @@ dark = "catppuccin-mocha"
 
 [opener]
 edit = [{ run = 'neovide $@', desc = "Neovide", block = true, for = "unix" }]
+open = [
+  { run = 'zathura "$@"', desc = "Zathura", for = "unix", mime = "application/pdf" },
+]
