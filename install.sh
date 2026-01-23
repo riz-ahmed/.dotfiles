@@ -27,3 +27,7 @@ for n in cb djvu pdf-mupdf pdf-poppler ps; do
 	[[ -f $p ]] && ln -s $p $d
 done
 curl https://raw.githubusercontent.com/homebrew-zathura/homebrew-zathura/refs/heads/master/convert-into-app.sh | sh
+brew install neomutt
+brew install isync
+brew install msmtp
+brew install pinentry-mac
