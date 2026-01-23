@@ -16,7 +16,7 @@
 	dump = cat-file -p
 
 [user]
-	name = rizwan
+	name = Riz Ahmed
 	email = rzwn.hmd@gmail.com
 
 [core]
