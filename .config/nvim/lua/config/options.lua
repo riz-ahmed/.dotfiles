@@ -3,6 +3,9 @@
 -- Add any additional options here
 
 vim.g.lazyvim_picker = "snacks"
+vim.opt.laststatus = 3 -- avante
+vim.opt.colorcolumn = "150"
+vim.cmd("highlight ColorColumn ctermbg=red guibg=red")
 
 if vim.g.neovide then
   vim.g.neovide_window_blurred = true
