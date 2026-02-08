@@ -31,3 +31,6 @@ brew install neomutt
 brew install isync
 brew install msmtp
 brew install pinentry-mac
+brew install zoxide
+brew install starship
+brew install bookokrat

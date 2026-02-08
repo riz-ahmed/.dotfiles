@@ -8,6 +8,7 @@ vim.opt.colorcolumn = "150"
 vim.cmd("highlight ColorColumn ctermbg=red guibg=red")
 
 if vim.g.neovide then
+  vim.o.guifont = "Iosevka NF:h16"
   vim.g.neovide_window_blurred = true
   vim.g.neovide_floating_shadow = true
   vim.g.neovide_opacity = 0.8

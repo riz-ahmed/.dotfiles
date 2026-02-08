@@ -18,6 +18,35 @@ config.font_size = 16.0
 config.window_background_opacity = 0.8
 config.macos_window_background_blur = 10
 config.window_decorations = "RESIZE"
+config.colors = {
+	ansi = {
+		"#1f1f1f",
+		"#f44747",
+		"#608b4e",
+		"#dcdcaa",
+		"#569cd6",
+		"#c678dd",
+		"#56b6c2",
+		"#d4d4d4",
+	},
+	background = "#1f1f1f",
+	brights = {
+		"#808080",
+		"#f44747",
+		"#608b4e",
+		"#dcdcaa",
+		"#569cd6",
+		"#c678dd",
+		"#56b6c2",
+		"#d4d4d4",
+	},
+	cursor_bg = "#d4d4d4",
+	cursor_border = "#d4d4d4",
+	cursor_fg = "#1f1f1f",
+	foreground = "#d4d4d4",
+	selection_bg = "#dcdcaa",
+	selection_fg = "#1f1f1f",
+}
 
 -- config.font = wezterm.font_with_fallback({
 -- 	"Menlo",

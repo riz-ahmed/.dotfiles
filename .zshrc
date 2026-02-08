@@ -104,6 +104,13 @@ if type rg &> /dev/null; then				# if ripgrep exists
   export FZF_DEFAULT_OPTS='-m'				# make multiple selections using <Tab> or <Shift-Tab>
 fi
 
+# apply vscode colors to fzf
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS"'
+  --color=fg:#d4d4d4,fg+:#d4d4d4,bg:#1f1f1f,bg+:#222222
+  --color=hl:#608b4e,hl+:#C586C0,info:#C586C0,marker:#C586C0
+  --color=prompt:#C586C0,spinner:#C586C0,pointer:#C586C0,header:#608b4e
+  --color=border:#808080,label:#C586C0,query:#d4d4d4'
+
 # setting defualt editor (nvim)
 export EDITOR="$(which nvim)"
 export VISUAL="$(which nvim)"
@@ -175,7 +182,6 @@ function y() {
 
 source $HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 . "$HOME/.local/bin/env"
 
