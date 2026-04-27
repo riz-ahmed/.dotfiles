@@ -34,6 +34,7 @@ setopt autocd		# automatically cd into typed direcorty
 # append path
 PATH=$HOME/.local/bin:$PATH
 PATH=$HOME/Library/Python/3.9/bin:$PATH # to set the latest pip in path
+PATH=$HOME/.cargo/bin:$PATH
 
 # aliases
 alias diff="diff --color=auto"
@@ -182,8 +183,6 @@ function y() {
 
 source $HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-. "$HOME/.local/bin/env"
 
 export GPG_TTY=$(tty)
 gpgconf --launch gpg-agent

@@ -1,4 +1,6 @@
-* Combining multiple pdf's
-#+begin_src emacs-lisp
-  gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=combine.pdf input1.pdf input2.pdf input3.pdf
-#+end_src
+# Commands
+
+- Combining multiple pdf's
+`gs -dbatch -dnopause -q -sdevice=pdfwrite -soutputfile=combine.pdf input1.pdf input2.pdf input3.pdf`
+- Know the default C-standard used by GCC
+`gcc -dM -E - < /dev/null | grep __STDC_VERSION__`

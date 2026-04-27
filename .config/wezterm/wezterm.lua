@@ -48,12 +48,49 @@ config.colors = {
 	selection_fg = "#1f1f1f",
 }
 
--- config.font = wezterm.font_with_fallback({
--- 	"Menlo",
--- })
 config.leader = { key = "`", timeout_milliseconds = 5000 }
 local act = wezterm.action
 config.keys = {
+	{
+		mods = "CMD",
+		key = "t",
+		action = act.SpawnTab("CurrentPaneDomain"),
+	},
+	{
+		mods = "CMD|SHIFT",
+		key = "c",
+		action = act.CloseCurrentTab({ confirm = true }),
+	},
+	{
+		mods = "CMD",
+		key = "h",
+		action = wezterm.action.ActivatePaneDirection("Left"),
+	},
+	{
+		mods = "CMD",
+		key = "j",
+		action = wezterm.action.ActivatePaneDirection("Down"),
+	},
+	{
+		mods = "CMD",
+		key = "k",
+		action = wezterm.action.ActivatePaneDirection("Up"),
+	},
+	{
+		mods = "CMD",
+		key = "l",
+		action = wezterm.action.ActivatePaneDirection("Right"),
+	},
+	{
+		mods = "CMD",
+		key = "Enter",
+		action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
+	},
+	{
+		mods = "CMD|SHIFT",
+		key = "\\",
+		action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
+	},
 	{
 		mods = "LEADER",
 		key = "%",
@@ -120,5 +157,13 @@ config.keys = {
 		action = wezterm.action.ActivatePaneDirection("Up"),
 	},
 }
+
+for i = 1, 9 do
+	table.insert(config.keys, {
+		mods = "CMD",
+		key = tostring(i),
+		action = act.ActivateTab(i - 1),
+	})
+end
 -- and finally, return the configuration to wezterm
 return config
