@@ -1,0 +1,11 @@
+account riz.ahmed@gmx.de
+host mail.gmx.net
+port 465
+from riz.ahmed@gmx.de
+user riz.ahmed@gmx.de
+passwordeval "pass riz.ahmed@gmx.de"
+auth on
+tls on
+tls_trust_file	/etc/ssl/cert.pem
+logfile /Users/rizwanahmed/.local/state/msmtp/msmtp.log
+tls_starttls off

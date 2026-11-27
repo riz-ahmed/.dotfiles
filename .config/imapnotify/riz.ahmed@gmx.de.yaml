@@ -1,0 +1,15 @@
+{
+    "host": "imap.gmx.net",
+    "port": 993,
+    "tls": true,
+    "tlsOptions": {
+            "rejectUnauthorized": false
+    },
+    "username": "riz.ahmed@gmx.de",
+    "password": "",
+    "passwordCmd": "pass riz.ahmed@gmx.de",
+    "onNewMail": "mailsync",
+    "onNewMailPost": "",
+    "boxes": [ "INBOX" ]
+}
+

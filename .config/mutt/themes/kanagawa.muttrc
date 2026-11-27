@@ -1,0 +1,148 @@
+# vim: filetype=neomuttrc
+#
+# Kanagawa (wave) theme for NeoMutt
+# Palette: https://github.com/rebelot/kanagawa.nvim
+#
+# Uses the xterm-256 palette so it works in every terminal, including
+# kitty (whose terminfo advertises colors#256).  The Kanagawa hex value
+# each colour approximates is noted below for reference.
+
+# ---------------------------------------------------------------------------
+# Palette            hex        -> xterm-256
+# ---------------------------------------------------------------------------
+# sumiInk0      #16161D -> color233     sumiInk1   #181820 -> color234
+# sumiInk2      #1A1A22 -> color234     sumiInk3   #1F1F28 -> color234 (bg)
+# sumiInk4      #2A2A37 -> color236     sumiInk5   #363646 -> color237
+# sumiInk6      #54546D -> color240     fujiWhite  #DCD7BA -> color187 (fg)
+# oldWhite      #C8C093 -> color250     fujiGray   #727169 -> color242
+# crystalBlue   #7E9CD8 -> color110     springBlue #7FB4CA -> color109
+# waveAqua2     #7AA89F -> color109     lightBlue  #A3D4D5 -> color152
+# springGreen   #98BB6C -> color107     carpYellow #E6C384 -> color180
+# surimiOrange  #FFA066 -> color215     boatYellow2 #C0A36E -> color143
+# autumnRed     #C34043 -> color167     waveRed    #E46876 -> color168
+# peachRed      #FF5D62 -> color203     oniViolet  #957FB8 -> color103
+# sakuraPink    #D27E99 -> color175     waveBlue1  #223249 -> color237
+# waveBlue2     #2D4F67 -> color24
+
+# ---------------------------------------------------------------------------
+# Drop mutt-wizard's stock colour rules so ours don't get mixed with them.
+# (Simple colours are replaced below; only colour *lists* need uncolor.)
+# ---------------------------------------------------------------------------
+uncolor index *
+uncolor index_author *
+uncolor index_collapsed *
+uncolor index_date *
+uncolor index_flags *
+uncolor index_label *
+uncolor index_number *
+uncolor index_size *
+uncolor index_subject *
+uncolor index_tag *
+uncolor index_tags *
+uncolor header *
+uncolor body *
+uncolor attach_headers *
+uncolor status *
+
+# ---------------------------------------------------------------------------
+# General UI
+# ---------------------------------------------------------------------------
+color normal         color187 color234
+color indicator      color234 color110
+color status         color187 color24
+color error          color203 color234
+color warning        color215 color234
+color message        color107 color234
+color prompt         color180 color234
+color options        color180 color234
+color markers        color168 color234
+color tilde          color240 color234
+color search         color234 color180
+color attachment     color110 color234
+color attach_headers color103 color234
+color signature      color242 color234
+color bold           color187 color234
+color underline      color110 color234
+color hdrdefault     color103 color234
+color progress       color234 color110
+color tree           color240 color234
+
+# ---------------------------------------------------------------------------
+# Quoted text (one colour per reply level)
+# ---------------------------------------------------------------------------
+color quoted  color109 color234
+color quoted1 color110 color234
+color quoted2 color107 color234
+color quoted3 color180 color234
+color quoted4 color215 color234
+color quoted5 color168 color234
+color quoted6 color103 color234
+color quoted7 color175 color234
+color quoted8 color109 color234
+color quoted9 color143 color234
+
+# ---------------------------------------------------------------------------
+# Index
+# ---------------------------------------------------------------------------
+color index         color250 color234 ".*"
+color index_author  color110 color234 ".*"
+color index_number  color240 color234 ".*"
+color index_subject color187 color234 ".*"
+color index_flags   color103 color234 ".*"
+color index_date    color242 color234 ".*"
+color index_size    color240 color234 ".*"
+
+# New mail: warm gold
+color index         color180 color234 "~N"
+color index_author  color109 color234 "~N"
+color index_subject color180 color234 "~N"
+
+# Tagged mail: raised dark band
+color index         color180 color237 "~T"
+color index_author  color109 color237 "~T"
+color index_subject color187 color237 "~T"
+
+# Flagged mail: green
+color index         color107 color234 "~F"
+color index_author  color107 color234 "~F"
+color index_subject color107 color234 "~F"
+
+# Deleted mail: dimmed
+color index         color240 color234 "~D"
+color index_author  color240 color234 "~D"
+color index_subject color240 color234 "~D"
+
+# ---------------------------------------------------------------------------
+# Message headers
+# ---------------------------------------------------------------------------
+color header color103 color234 "^(From|To|Cc|Bcc|Reply-To|Date|Organization)"
+color header color110 color234 "^(Subject)"
+color header color242 color234 "^(User-Agent|X-Mailer|Content-Type)"
+
+# ---------------------------------------------------------------------------
+# Message body
+# ---------------------------------------------------------------------------
+color body color110 color234 "((https?|ftp|file)://|www\.)[^ \t<>\"']+"
+color body color109 color234 "[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}"
+
+# ---------------------------------------------------------------------------
+# Sidebar
+# ---------------------------------------------------------------------------
+color sidebar_background color250 color233
+color sidebar_divider    color236 color233
+color sidebar_highlight  color234 color110
+color sidebar_indicator  color234 color180
+color sidebar_new        color107 color233
+color sidebar_flagged    color168 color233
+color sidebar_ordinary   color242 color233
+color sidebar_unread     color109 color233
+color sidebar_spool_file color215 color233
+
+# ---------------------------------------------------------------------------
+# Compose screen
+# ---------------------------------------------------------------------------
+color compose_header           color103 color234
+color compose_security_encrypt color107 color234
+color compose_security_sign    color180 color234
+color compose_security_both    color110 color234
+color compose_security_none    color242 color234

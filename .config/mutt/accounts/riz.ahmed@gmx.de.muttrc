@@ -1,0 +1,23 @@
+# vim: filetype=neomuttrc
+# muttrc file for account riz.ahmed@gmx.de
+
+# Clear the previous account's settings first (this unsets hostname too).
+source /usr/local/share/mutt-wizard/switch.muttrc
+
+set real_name = "riz.ahmed"
+set from = "riz.ahmed@gmx.de"
+set sendmail = "msmtp -a riz.ahmed@gmx.de"
+alias me riz.ahmed <riz.ahmed@gmx.de>
+set folder = "/Users/rizwanahmed/.local/share/mail/riz.ahmed@gmx.de"
+set header_cache = "/Users/rizwanahmed/.cache/mutt-wizard/riz.ahmed_gmx.de/headers"
+set message_cache_dir = "/Users/rizwanahmed/.cache/mutt-wizard/riz.ahmed_gmx.de/bodies"
+set mbox_type = Maildir
+set hostname = "gmx.de"
+set spool_file = "+INBOX"
+set postponed = "+Drafts"
+set trash = "+Trash"
+set record = "+Sent"
+set copy = yes
+
+macro index o "<shell-escape>mailsync riz.ahmed@gmx.de<enter>" "sync riz.ahmed@gmx.de"
+mailboxes "=Drafts" "=Entw&APw-rfe" "=Gel&APY-scht" "=Gesendet" "=INBOX" "=OUTBOX" "=Sent" "=Spamverdacht" "=Trash"

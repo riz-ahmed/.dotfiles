@@ -7,3 +7,6 @@
 # OAuth token stores (bearer credentials, never commit)
 .config/neomutt/*.tokens
 .config/neomutt/*.tokens.bak
+
+# Mail sync runtime state
+.config/mutt/.mailsynclastrun

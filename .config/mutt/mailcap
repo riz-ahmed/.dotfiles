@@ -1,0 +1,39 @@
+# ~/.config/mutt/mailcap
+#
+# Ordering matters: NeoMutt takes the FIRST matching entry when you view an
+# attachment manually, but for auto_view it skips entries without
+# "copiousoutput".  So for images the full-resolution entry comes first and
+# the inline chafa renderer second.
+
+# --- HTML mail ------------------------------------------------------------
+# Manual view (v in the index, or l in the pager, then Enter on the text/html
+# part): open the full message in the default browser.  This is the only way to
+# see remote <img> images and cid: inline images, which a terminal text
+# renderer cannot draw.
+#
+# nametemplate gives the temp copy an .html suffix so the browser parses it as
+# HTML instead of downloading an extensionless file.  x-neomutt-keep stops
+# NeoMutt deleting the temp file before the browser has read it ("open" exits
+# immediately).
+text/html; open %s; needsterminal; nametemplate=%s.html; x-neomutt-keep
+
+# Pager / auto_view: readable, indented text via lynx. -nolist drops the
+# trailing "References" URL dump; remove it if you want to see link targets.
+#
+# -force_html is essential: NeoMutt hands lynx a temp file with no extension,
+# and lynx guesses the type from the name.  Without it, lynx treats the body
+# as text/plain and dumps the raw markup.
+#
+# Remote images cannot be drawn by lynx.  The wrapper runs lynx and drops its
+# "[filename.png]" placeholders.  Press B to open the message in the browser
+# and see the actual images.
+text/html; /Users/rizwanahmed/.local/bin/html-view %s; copiousoutput
+
+# --- Images ---------------------------------------------------------------
+# Manual view (v -> Enter/l in the attachment menu): real pixels in Preview.
+image/*; open %s; needsterminal; x-neomutt-keep
+# Inline preview in the pager: ANSI block art (see ~/.local/bin/chafa-view).
+image/*; /Users/rizwanahmed/.local/bin/chafa-view %s; copiousoutput; x-neomutt-nowrap
+
+# --- PDF ----------------------------------------------------------------
+application/pdf; open %s; needsterminal; x-neomutt-keep

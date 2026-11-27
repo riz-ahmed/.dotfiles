@@ -1,0 +1,57 @@
+# vim: filetype=neomuttrc
+
+source /usr/local/share/mutt-wizard/mutt-wizard.muttrc
+source /Users/rizwanahmed/.config/mutt/accounts/riz.ahmed@gmx.de.muttrc
+macro index,pager i1 '<sync-mailbox><enter-command>source /Users/rizwanahmed/.config/mutt/accounts/riz.ahmed@gmx.de.muttrc<enter><change-folder>!<enter>;<check-stats>' "switch to riz.ahmed@gmx.de"
+
+# Open the message's HTML part in the default browser.  This is the only way to
+# see remote <img> and cid: images: lynx can only print [filename] placeholders
+# in the terminal.  Attached image MIME parts are unaffected (v -> Enter still
+# opens Preview, and the pager still shows chafa previews).
+macro index,pager B "<pipe-message>/Users/rizwanahmed/.local/bin/mutt-open-html<enter>" "open HTML in browser"
+
+set header_cache_backend = "lmdb"
+
+# ---------------------------------------------------------------------------
+# Look and feel
+# ---------------------------------------------------------------------------
+# Index: date, status flags, sender, attachment marker, subject, size.
+#  (paperclip = Nerd Font U+F0C6, present in Iosevka Nerd Font Mono)
+set index_format = "%4C %Z %[%b %d] %-24.24n %<X?& >%s %> (%c)"
+
+# Status bar: drop the "NeoMutt:" branding, keep only the counts that matter.
+set status_format = " %D  %m msgs%<n?  %n new>%<F?  %F flagged>%<t?  %t tagged>%<d?  %d deleted>%> %P "
+
+# Give the sidebar room for real folder names.
+set sidebar_width = 24
+
+# Keep a context strip of the index above the message you are reading.
+set pager_index_lines = 6
+set pager_context = 2
+set markers = yes
+
+# `d` is bound to half-down by mutt-wizard.  Without this, scrolling past the
+# last page silently opens the next message; with it, the pager stays put and
+# shows "Bottom of message is shown" so you know you reached the end.
+set pager_stop = yes
+
+# ---------------------------------------------------------------------------
+# MIME rendering (see ~/.config/mutt/mailcap)
+# ---------------------------------------------------------------------------
+auto_view text/html
+auto_view image/*
+
+# Let the pager interpret ANSI colour sequences in autoview output.  Without
+# this, chafa's block art is stripped and image attachments look blank.
+# NeoMutt only parses SGR sequences (ESC [ ... m); other escapes are shown
+# literally, so this does not hand terminal control to the message.
+set allow_ansi = yes
+
+# mutt-wizard prefers the plain-text alternative; prefer HTML instead so it is
+# rendered by lynx (links, lists, tables) rather than shown as text/plain.
+# alternative_order *appends*, so clear mutt-wizard's list first.
+unalternative_order *
+alternative_order text/html text/plain text/enriched
+
+# Colour scheme (sourced last so it wins over mutt-wizard's defaults)
+source ~/.config/mutt/themes/kanagawa.muttrc

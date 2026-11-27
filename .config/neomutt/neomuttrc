@@ -1,0 +1,29 @@
+# ==========================================
+# ENTRY POINT
+# ==========================================
+# The real account setup (riz.ahmed@gmx.de via mutt-wizard: account file,
+# msmtp, maildir, theme, mailcap) lives in ~/.config/mutt/muttrc.
+#
+# NeoMutt only reads the FIRST config it finds, and this file shadows that
+# one, so source it here. Account-level settings from the mutt-wizard account
+# file win over anything below unless re-set explicitly.
+source ~/.config/mutt/muttrc
+
+# ==========================================
+# NATIVE VIM NAVIGATION BINDINGS
+# ==========================================
+# mutt-wizard already provides j/k (index + pager), gg/G and top/bottom, so
+# only the two overrides we actually want are needed here.  Note: binding `g`
+# itself would conflict with mutt-wizard's `gg` prefix bindings.
+bind index d delete-message
+bind index u undelete-message
+bind pager d delete-message
+
+set editor = "nvim"
+set edit_headers = yes
+
+# ==========================================
+# LOCAL OLLAMA AI MACROS
+# ==========================================
+macro index ,s "<pipe-message>~/.config/neomutt/mutt-ai.sh | less<Enter>" "Summarize email with Ollama"
+macro pager ,s "<pipe-message>~/.config/neomutt/mutt-ai.sh | less<Enter>" "Summarize email with Ollama"
