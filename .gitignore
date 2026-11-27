@@ -3,6 +3,24 @@
 .config/nvim/lazy-lock.json
 .config/nvim/lazyvim.json
 .config/nvim/spell/
+.config/browser-harness/
+.config/btop/
+.config/cagent/
+.config/coc/
+.config/exercism/
+.config/github-copilot/
+.config/last30days/
+.config/mole/
+.config/nvim/.codex/
+.config/nvim/.nvimlog
+.config/nvim/node_modules/
+.config/nvim/nvim-pack-lock.json
+.config/nvim/package-lock.json
+.config/nvim/package.json
+.config/opencode
+.config/qutebrowser
+.config/uv
+
 
 # OAuth token stores (bearer credentials, never commit)
 .config/neomutt/*.tokens

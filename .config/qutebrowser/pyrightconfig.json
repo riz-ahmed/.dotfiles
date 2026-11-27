@@ -1,6 +1,0 @@
-{
-  "reportUndefinedVariable": "none",
-  "ignore": [
-    "config.py"
-  ]
-}
