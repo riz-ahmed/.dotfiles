@@ -1,4 +1,4 @@
-theme = "catppuccin_mocha"
+theme = "kanagawa"
 
 [editor]
 line-number = "relative"
@@ -7,13 +7,15 @@ auto-format = false
 color-modes = true
 popup-border = "all"
 end-of-line-diagnostics = "hint"
+mouse = true
+scrolloff = 8
 
 [editor.inline-diagnostics]
 cursor-line = "warning" # show warnings and errors on the cursorline inline
 
 [editor.indent-guides]
 render = true
-character =  "┊"
+character = "┊"
 skip-levels = 1
 
 [editor.smart-tab]
@@ -25,3 +27,9 @@ k = "normal_mode" # Maps `jk` to exit insert mode
 # create a new minor mode bound to `+`
 [keys.normal."+"]
 s = ":run-shell-command scons"
+
+[keys.normal]
+"{" = ["goto_prev_paragraph"]
+"}" = ["goto_next_paragraph"]
+x = "select_line_below"
+X = "select_line_above"

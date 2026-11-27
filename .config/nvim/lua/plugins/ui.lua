@@ -1,5 +1,11 @@
 return {
   {
+    "snacks.nvim",
+    opts = {
+      scroll = { enabled = false },
+    },
+  },
+  {
     -- blazing fast statusline for neovim
     "sontungexpt/witch-line",
     dependencies = {

@@ -3,8 +3,14 @@
 -- Add any additional options here
 
 vim.g.lazyvim_picker = "snacks"
-vim.opt.laststatus = 3 -- avante
 vim.opt.colorcolumn = "150"
+
+-- GitHub Copilot: don't use the macOS keychain for the token master key.
+-- The copilot-language-server is spawned via Homebrew's ad-hoc-signed `node`,
+-- so macOS re-prompts for the keychain password on every node upgrade. The
+-- token itself is already stored unencrypted in ~/.config/github-copilot/auth.db.
+vim.env.GH_COPILOT_AUTH_TOKEN_ENCRYPTION = "false"
+-- vim.opt.scrolloff = 999
 vim.cmd("highlight ColorColumn ctermbg=red guibg=red")
 
 if vim.g.neovide then

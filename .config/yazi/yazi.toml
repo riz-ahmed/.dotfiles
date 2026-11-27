@@ -21,6 +21,11 @@ dark = "catppuccin-mocha"
 
 [opener]
 edit = [{ run = 'neovide $@', desc = "Neovide", block = true, for = "unix" }]
-open = [
-  { run = 'bookokrat "$@"', desc = "Bookokrat", for = "unix", mime = "application/pdf" },
+pdf = [
+  { run = 'zathura %s', desc = "Zathura", orphan = true },
+]
+
+[open]
+prepend_rules = [
+  { mime = "application/pdf", use = "pdf" },
 ]

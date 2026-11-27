@@ -15,6 +15,7 @@ end)
 -- This is where you actually apply your config choices
 config.font = wezterm.font("Iosevka NF")
 config.font_size = 16.0
+config.enable_csi_u_key_encoding = true
 config.window_background_opacity = 0.8
 config.macos_window_background_blur = 10
 config.window_decorations = "RESIZE"
@@ -50,6 +51,7 @@ config.colors = {
 
 config.leader = { key = "`", timeout_milliseconds = 5000 }
 local act = wezterm.action
+
 config.keys = {
 	{
 		mods = "CMD",
@@ -62,34 +64,34 @@ config.keys = {
 		action = act.CloseCurrentTab({ confirm = true }),
 	},
 	{
-		mods = "CMD",
+		mods = "CMD|SHIFT",
 		key = "h",
 		action = wezterm.action.ActivatePaneDirection("Left"),
 	},
 	{
-		mods = "CMD",
+		mods = "CMD|SHIFT",
 		key = "j",
 		action = wezterm.action.ActivatePaneDirection("Down"),
 	},
 	{
-		mods = "CMD",
+		mods = "CMD|SHIFT",
 		key = "k",
 		action = wezterm.action.ActivatePaneDirection("Up"),
 	},
 	{
-		mods = "CMD",
+		mods = "CMD|SHIFT",
 		key = "l",
 		action = wezterm.action.ActivatePaneDirection("Right"),
 	},
 	{
 		mods = "CMD",
 		key = "Enter",
-		action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
+		action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
 	},
 	{
 		mods = "CMD|SHIFT",
-		key = "\\",
-		action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
+		key = "Enter",
+		action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
 	},
 	{
 		mods = "LEADER",
@@ -137,7 +139,17 @@ config.keys = {
 		action = wezterm.action.ActivateTabRelative(-1),
 	},
 	{
+		mods = "CMD",
+		key = "p",
+		action = wezterm.action.ActivateTabRelative(-1),
+	},
+	{
 		mods = "LEADER",
+		key = "n",
+		action = wezterm.action.ActivateTabRelative(1),
+	},
+	{
+		mods = "CMD",
 		key = "n",
 		action = wezterm.action.ActivateTabRelative(1),
 	},
@@ -156,6 +168,11 @@ config.keys = {
 		key = "k",
 		action = wezterm.action.ActivatePaneDirection("Up"),
 	},
+	{
+		mods = "CMD",
+		key = "w",
+		action = act.CloseCurrentPane({ confirm = true }),
+	},
 }
 
 for i = 1, 9 do
@@ -163,6 +180,12 @@ for i = 1, 9 do
 		mods = "CMD",
 		key = tostring(i),
 		action = act.ActivateTab(i - 1),
+	})
+
+	table.insert(config.keys, {
+		mods = "ALT|SHIFT",
+		key = "phys:" .. tostring(i),
+		action = act.MoveTab(i - 1),
 	})
 end
 -- and finally, return the configuration to wezterm

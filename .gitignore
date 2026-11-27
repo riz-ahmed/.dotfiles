@@ -3,3 +3,7 @@
 .config/nvim/lazy-lock.json
 .config/nvim/lazyvim.json
 .config/nvim/spell/
+
+# OAuth token stores (bearer credentials, never commit)
+.config/neomutt/*.tokens
+.config/neomutt/*.tokens.bak

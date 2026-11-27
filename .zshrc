@@ -29,6 +29,11 @@ zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 # case insensitive path-completion 
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]} l:|=* r:|=*' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]} l:|=* r:|=*' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]} l:|=* r:|=*' 
 
+# initialize the completion system early so plugins/programs that call
+# `compdef` (mole, reminal, zoxide, ...) work when their completions are eval'd
+autoload -Uz compinit
+compinit -u
+
 setopt autocd		# automatically cd into typed direcorty
 
 # append path
@@ -47,6 +52,7 @@ alias ll="eza --group-directories-first -a -l --icons=always"
 alias rsync="rsync -ah --info=progress2"
 alias so='source $HOME/.zshrc'
 alias man="batman"
+alias nw="mailsync && neomutt"
 
 # EMACS keybindings
 autoload -Uz select-word-style  # M navitagation just like in Emacs
@@ -129,7 +135,7 @@ autoload -Uz run-help-git run-help-ip run-help-openssl run-help-p4 run-help-sudo
 
 # plugins
 eval "$(zoxide init zsh)" # zoxide
-# source <(fzf --zsh) # fzf
+source <(fzf --zsh)      # fzf key bindings: Ctrl-R (history), Ctrl-T (files), Alt-C (cd)
 
 # fkill - kill processes - list only the ones you can kill. Modified the earlier script.
 fkill() {
@@ -179,12 +185,85 @@ function y() {
 	rm -f -- "$tmp"
 }
 
+# open a file in zathura in the background, giving the prompt straight back
+zt() {
+	if (( $# == 0 )); then
+		print -u2 "usage: zt <file> [file...]"
+		return 1
+	fi
+	local f
+	for f in "$@"; do
+		[[ -e $f ]] || { print -u2 "zt: no such file: $f"; return 1; }
+	done
+	zathura "$@" >/dev/null 2>&1 &!
+}
+
+# browser-use: drive a dedicated Brave profile over CDP (default profile can't be used)
+export BU_CDP_URL="http://127.0.0.1:9222"
+
+bu-brave() {
+	if curl -s --max-time 1 "$BU_CDP_URL/json/version" >/dev/null 2>&1; then
+		print "browser-use browser already listening on :9222"
+		return 0
+	fi
+	nohup "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
+		--remote-debugging-port=9222 \
+		--user-data-dir="$HOME/.local/share/brave-browser-use" \
+		--no-first-run --no-default-browser-check >/tmp/brave-browser-use.log 2>&1 &!
+	print "browser-use browser starting on :9222"
+}
+
 [[ $TERM == "xterm-kitty" ]] && stty icrnl  # for kitty to render <enter> properly when using pass-store
 
-source $HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+# source $HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-export GPG_TTY=$(tty)
-gpgconf --launch gpg-agent
+# export GPG_TTY=$(tty)
+# gpgconf --launch gpg-agent
+
+export OLLAMA_API_BASE=http://127.0.0.1:11434
 
 eval "$(starship init zsh)"
+
+# Add Mason to path
+export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
+
+# opencode
+export PATH=/Users/rizwanahmed/.opencode/bin:$PATH
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/rizwanahmed/.lmstudio/bin"
+# End of LM Studio CLI section
+
+# Add lldb-dap to PATH
+export PATH=$(brew --prefix)/opt/llvm/bin:$PATH
+
+# Allow Ctrl-z to toggle between suspend and resume
+function Resume {
+  fg
+  zle push-input
+  BUFFER=""
+  zle accept-line
+}
+zle -N Resume
+bindkey "^Z" Resume
+
+
+# >>> reminal >>>
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+if command -v reminal >/dev/null 2>&1; then
+  (( $+functions[compdef] )) || { autoload -Uz compinit && compinit -u; }
+  source <(reminal completion zsh)
+fi
+__reminal_osc7() {
+  _p=$(printf "%s" "$PWD" | sed "s/%/%25/g; s/ /%20/g; s/#/%23/g")
+  printf "\033]7;file://%s%s\007" "${HOST:-$(hostname 2>/dev/null)}" "$_p"
+}
+autoload -Uz add-zsh-hook 2>/dev/null && { add-zsh-hook chpwd __reminal_osc7; __reminal_osc7; }
+# <<< reminal <<<
+
+# diable google to send telemetry
+export DISABLE_TELEMETRY=1 
+
+# Mole shell completion
+if output="$(mole completion zsh 2>/dev/null)"; then eval "$output"; fi

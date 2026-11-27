@@ -1,6 +1,7 @@
 return {
   {
     "stevearc/oil.nvim",
+    enabled = false,
     -- Optional dependencies
     dependencies = { { "nvim-mini/mini.icons", opts = {} } },
     keys = {
