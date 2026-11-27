@@ -4,8 +4,8 @@ show_hidden = true
 sort_by = "alphabetical"
 sort_sensitive = true
 sort_dir_first = true
-line_mode = "size_and_permissions"
-scroll_off = 4
+linemode = "size_and_permissions"
+scrolloff = 4
 
 [preview]
 wrap = "no"
@@ -14,18 +14,14 @@ tab_size = 2
 [input]
 cursor_blink = false
 
-[flavor]
-use = "catppuccin-mocha"
-# For upcoming Yazi 0.4 (nightly version):
-dark = "catppuccin-mocha"
+# Flavor lives in theme.toml (see the [flavor] section there).
 
 [opener]
-edit = [{ run = 'neovide $@', desc = "Neovide", block = true, for = "unix" }]
-pdf = [
-  { run = 'zathura %s', desc = "Zathura", orphan = true },
-]
+edit = [{ run = 'nvim %s', desc = "Neovim", block = true, for = "unix" }]
+pdf = [{ run = 'zathura %s', desc = "Zathura", orphan = true, for = "unix" }]
 
 [open]
 prepend_rules = [
   { mime = "application/pdf", use = "pdf" },
+  { url = "*.pdf", use = "pdf" },
 ]

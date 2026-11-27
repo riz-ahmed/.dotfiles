@@ -1,0 +1,5 @@
+# theme.toml
+# The flavor is read from here, not from yazi.toml.
+[flavor]
+dark = "kanagawa"
+light = "kanagawa"
